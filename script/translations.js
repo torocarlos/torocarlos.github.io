@@ -49,7 +49,7 @@ const translations = {
   companies: { en: "Companies I have worked with", es: "Empresas con las que he trabajado" },
   recent: { en: "Recent work (2026)", es: "Proyectos recientes (2026)" },
   diezPuntos: { en: "Diez Puntos · UX/UI Case Study · 2026", es: "Diez Puntos · Caso de estudio de UX/UI · 2026" },
-  previous: { en: "Previous works (2010 to 2025)", es: "Proyectos anteriores (2010 a 2025)" },
+  previous: { en: "Previous work (2010 to 2025)", es: "Proyectos anteriores (2010 a 2025)" },
   // Art
   artTitle: { en: "I paint what I can’t put into words.", es: "Pinto lo que no puedo expresar con palabras." },
   artIntro: { en: "Art is where I challenge conventions and explore new possibilities. Through form and color, I move beyond the familiar, uncover unexpected connections, and bring fresh perspectives to my design work.", es: "En el arte cuestiono las convenciones y exploro nuevas posibilidades. A través de la forma y el color, voy más allá de lo conocido, descubro conexiones inesperadas y encuentro nuevas perspectivas para mi trabajo de diseño." },
