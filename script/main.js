@@ -2,6 +2,7 @@
 const themeKey = 'carlos-toro:theme';
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 let chosenTheme = null;
+let themeSource = 'automatic';
 
 function setSwitch(selector, checked, animate) {
   const button = document.querySelector(selector);
@@ -20,6 +21,7 @@ function readTheme() {
   try {
     const saved = localStorage.getItem(themeKey);
     chosenTheme = saved === 'light' || saved === 'dark' ? saved : null;
+    themeSource = chosenTheme ? 'saved' : 'automatic';
   } catch {
     // Keep the in-memory choice when the browser blocks local storage.
   }
@@ -39,6 +41,7 @@ window.addEventListener('pageshow', event => {
 // Follow the first supported browser language until the visitor chooses one.
 const languageKey = 'carlos-toro:language';
 let chosenLanguage = null;
+let languageSource = 'automatic';
 
 function browserLanguage() {
   const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
@@ -76,6 +79,7 @@ function readLanguage() {
   try {
     const saved = localStorage.getItem(languageKey);
     chosenLanguage = saved === 'es' || saved === 'en' ? saved : null;
+    languageSource = chosenLanguage ? 'saved' : 'automatic';
   } catch {
     // Keep this page usable even when storage is restricted.
   }
@@ -85,16 +89,31 @@ function readLanguage() {
 
 readLanguage();
 
+// Queue a complete snapshot for the existing GTM container, even if it loads later.
+function reportPreferences(event) {
+  const root = document.documentElement;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event,
+    site_language: root.lang,
+    site_theme: root.dataset.theme,
+    language_source: languageSource,
+    theme_source: themeSource
+  });
+}
+
 function initLanguage() {
   applyLanguage();
   document.querySelector('.language-toggle')?.addEventListener('click', () => {
     chosenLanguage = document.documentElement.lang === 'es' ? 'en' : 'es';
+    languageSource = 'manual';
     applyLanguage(true);
     try {
       localStorage.setItem(languageKey, chosenLanguage);
     } catch {
       // The manual choice still applies to this page.
     }
+    reportPreferences('language_change');
   });
   window.addEventListener('languagechange', () => {
     if (!chosenLanguage) applyLanguage();
@@ -112,14 +131,17 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof translations !== 'undefined') initLanguage();
   if (!document.querySelector('.preferences')) return;
   applyTheme();
+  reportPreferences('preferences_loaded');
   document.querySelector('.theme-toggle').addEventListener('click', () => {
     chosenTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    themeSource = 'manual';
     applyTheme(true);
     try {
       localStorage.setItem(themeKey, chosenTheme);
     } catch {
       // Theme switching remains available on this page.
     }
+    reportPreferences('theme_change');
   });
 
   // Keep Safari from targeting the main landmark before the gallery is ready.
