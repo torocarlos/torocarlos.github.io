@@ -47,7 +47,7 @@ const translations = {
   workIntro: { en: "I turn complex needs into clear digital experiences, connecting research, thoughtful interactions, and visual design.", es: "Combino investigación, diseño de interacciones y diseño visual para transformar necesidades complejas en experiencias digitales claras." },
   approach: { en: "My approach starts with understanding people and their context, then exploring, prototyping, and refining ideas to make everyday interactions feel simple and intuitive.", es: "Empiezo por entender a las personas y su contexto. Luego exploro ideas, creo prototipos y los perfecciono para que las interacciones cotidianas resulten sencillas e intuitivas." },
   companies: { en: "Companies I have worked with", es: "Empresas con las que he trabajado" },
-  recent: { en: "Last works (2026)", es: "Proyectos recientes (2026)" },
+  recent: { en: "Recent work (2026)", es: "Proyectos recientes (2026)" },
   diezPuntos: { en: "Diez Puntos · UX/UI Case Study · 2026", es: "Diez Puntos · Caso de estudio de UX/UI · 2026" },
   previous: { en: "Previous works (2010 to 2025)", es: "Proyectos anteriores (2010 a 2025)" },
   // Art
