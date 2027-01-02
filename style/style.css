@@ -95,7 +95,7 @@ html:has(.work-page) {container-type: inline-size;}
 /* Thumbnails */
 .thumb-grid {padding: 0 0.3rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: start; grid-auto-rows: var(--thumbnail-row, auto); margin-top: 20px;}
 .thumb {position: relative; display: block; width: 100%; cursor: pointer;}
-.thumb, .art-grid__open, .art-grid__item > img, .art-grid__item > video {border-radius: 1rem; overflow: hidden; outline: 3px solid var(--line); outline-offset: -1px;}
+.thumb, .art-grid__open, .art-grid__item > img, .art-grid__item > video {border-radius: 1rem; overflow: hidden; outline: 3px solid var(--line); outline-offset: -2px;}
 .thumb-grid #diez-puntos {scroll-margin-top: 24px;}
 .thumb-grid #diez-puntos img {aspect-ratio: 5 / 4;}
 .thumb img {display: block; width: 100%; object-fit: cover;}
